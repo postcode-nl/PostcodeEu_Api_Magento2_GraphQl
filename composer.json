@@ -1,0 +1,18 @@
+{
+    "name": "postcode-eu/magento2-graphql-address-validation",
+    "description": "GraphQL support for postcode-nl/api-magento2-module",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "BSD-2-Clause",
+    "homepage": "https://www.postcode.eu",
+    "require": {
+        "php": "^8.0",
+        "postcode-nl/api-magento2-module": "^4.1"
+    },
+    "autoload": {
+        "files": ["registration.php"],
+        "psr-4": {
+            "PostcodeEu\\AddressValidationGraphQl\\": ""
+        }
+    }
+}
