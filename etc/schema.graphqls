@@ -166,5 +166,5 @@ type ApiBaseUrls {
     dutchAddressLookup: String! @doc(description: "Dutch address lookup.")
     autocomplete: String! @doc(description: "Autocomplete an address.")
     addressDetails: String! @doc(description: "Get address details.")
-    validate: String! @doc(description: "Validate an address.")
+    validate: String @doc(description: "Validate an address.")
 }
