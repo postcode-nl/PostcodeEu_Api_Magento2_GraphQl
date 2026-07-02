@@ -156,7 +156,6 @@ type AddressApiSettings {
     base_url: String! @doc(description: "Base URL for the current store.")
     api_actions: ApiBaseUrls! @doc(description: "Base URL's to use for API requests.")
     debug: Boolean! @doc(description: "Whether debugging is enabled or not.")
-    fixedCountry: String @doc(description: "Get fixed country (ISO2) if there's only one allowed country.")
     change_fields_position: Boolean! @doc(description: "If true, address fields should be rearranged so that country selection comes before the autocomplete fields.")
     allow_pobox_shipping: Boolean! @doc(description: "Allow shipping to PO boxes.")
     split_street_values: Boolean! @doc(description: "Distribute street address values to available street fields.")
