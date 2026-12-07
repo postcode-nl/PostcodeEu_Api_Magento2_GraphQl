@@ -20,15 +20,23 @@ abstract class IntlAddress implements ResolverInterface
     protected $_httpRequest;
 
     /**
+     * @var ApiResultErrorHandler
+     */
+    protected $_apiResultErrorHandler;
+
+    /**
      * @param ApiClientHelper $apiClientHelper
      * @param HttpRequest $httpRequest
+     * @param ApiResultErrorHandler $apiResultErrorHandler
      */
     public function __construct(
         ApiClientHelper $apiClientHelper,
-        HttpRequest $httpRequest
+        HttpRequest $httpRequest,
+        ApiResultErrorHandler $apiResultErrorHandler
     ) {
         $this->_apiClientHelper = $apiClientHelper;
         $this->_httpRequest = $httpRequest;
+        $this->_apiResultErrorHandler = $apiResultErrorHandler;
     }
 
     /**

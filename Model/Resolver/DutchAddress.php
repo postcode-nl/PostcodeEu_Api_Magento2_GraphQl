@@ -3,7 +3,6 @@
 namespace PostcodeEu\AddressValidationGraphQl\Model\Resolver;
 
 use Magento\Framework\GraphQl\Config\Element\Field;
-use Magento\Framework\GraphQl\Exception\GraphQlInputException;
 use Magento\Framework\GraphQl\Query\ResolverInterface;
 use Magento\Framework\GraphQl\Schema\Type\ResolveInfo;
 use PostcodeEu\AddressValidation\Helper\ApiClientHelper;
@@ -16,12 +15,20 @@ class DutchAddress implements ResolverInterface
     protected $_apiClientHelper;
 
     /**
+     * @var ApiResultErrorHandler
+     */
+    protected $_apiResultErrorHandler;
+
+    /**
      * @param ApiClientHelper $apiClientHelper
+     * @param ApiResultErrorHandler $apiResultErrorHandler
      */
     public function __construct(
-        ApiClientHelper $apiClientHelper
+        ApiClientHelper $apiClientHelper,
+        ApiResultErrorHandler $apiResultErrorHandler
     ) {
         $this->_apiClientHelper = $apiClientHelper;
+        $this->_apiResultErrorHandler = $apiResultErrorHandler;
     }
 
     /**
@@ -35,9 +42,7 @@ class DutchAddress implements ResolverInterface
         ?array $args = null
     ): array {
         $result = $this->_apiClientHelper->getNlAddress($args['postcode'], $args['houseNumber']);
-        if (!empty($result['error'])) {
-            throw new GraphQlInputException(__($result['message'] ?? 'Unknown error'));
-        }
+        $this->_apiResultErrorHandler->throwIfError($result);
 
         return $result;
     }

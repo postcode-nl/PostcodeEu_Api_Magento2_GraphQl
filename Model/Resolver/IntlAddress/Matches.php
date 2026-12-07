@@ -3,7 +3,6 @@
 namespace PostcodeEu\AddressValidationGraphQl\Model\Resolver\IntlAddress;
 
 use Magento\Framework\GraphQl\Config\Element\Field;
-use Magento\Framework\GraphQl\Exception\GraphQlInputException;
 use Magento\Framework\GraphQl\Query\ResolverInterface;
 use Magento\Framework\GraphQl\Schema\Type\ResolveInfo;
 use PostcodeEu\AddressValidationGraphQl\Model\Resolver\IntlAddress;
@@ -23,9 +22,7 @@ class Matches extends IntlAddress implements ResolverInterface
         $this->requireSessionHeader();
 
         $result = $this->_apiClientHelper->getAddressAutocomplete($args['context'], $args['term']);
-        if (isset($result['error'])) {
-            throw new GraphQlInputException(__($result['message'] ?? 'Unknown error'));
-        }
+        $this->_apiResultErrorHandler->throwIfError($result);
 
         if (count($result['matches']) > 0) {
             foreach ($result['matches'] as &$match) {
