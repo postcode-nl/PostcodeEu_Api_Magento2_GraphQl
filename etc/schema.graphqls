@@ -159,6 +159,7 @@ type AddressApiSettings {
     change_fields_position: Boolean! @doc(description: "If true, address fields should be rearranged so that country selection comes before the autocomplete fields.")
     allow_pobox_shipping: Boolean! @doc(description: "Allow shipping to PO boxes.")
     split_street_values: Boolean! @doc(description: "Distribute street address values to available street fields.")
+    residence_line_countries: [String]! @doc(description: "List of ISO2 codes of countries for which a residence line is shown with the formatted address. Only applies if show_hide_address_fields is \"format\".")
 }
 
 type ApiBaseUrls {
